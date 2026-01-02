@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Recover Your Trading Loss – Rider’s VIP</title>
+<style>
+:root{
+  --gold:#ffd700;
+  --neon:#00ffae;
+  --danger:#ff3b3b;
+}
+*{box-sizing:border-box;}
+body{
+  margin:0;
+  font-family:Inter,system-ui,Segoe UI,Arial;
+  background:radial-gradient(1200px 600px at 50% -10%,#1a0a3a,#000 70%);
+  color:#fff;
+  overflow-x:hidden;
+}
+/* Cinematic particles */
+.canvas{position:fixed;inset:0;z-index:0}
+.grain{pointer-events:none;position:fixed;inset:0;opacity:.08;background:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2"/></filter><rect width="120" height="120" filter="url(%23n)"/></svg>');mix-blend-mode:overlay}
+
+/* Layout */
+.wrap{position:relative;z-index:2;max-width:430px;margin:auto;padding:18px 16px 28px;text-align:center;}
+.hero{margin-top:14px;}
+.h1{font-size:32px;line-height:1.2;margin:12px 0;text-shadow:0 0 24px rgba(255,215,0,.6);}
+.h1 b{color:var(--gold);animation:glow 2s infinite alternate;text-shadow:0 0 12px #ffd700,0 0 24px #ffea00,0 0 36px #ffcc00;}
+@keyframes glow{from{text-shadow:0 0 12px #ffd700}to{text-shadow:0 0 36px #ffd700}}
+.sub{font-size:18px;color:#eae7ff;margin-bottom:12px;}
+.panel{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.15);border-radius:22px;padding:16px;margin-bottom:14px;box-shadow:0 20px 60px rgba(0,0,0,.5);}
+.panel li{margin:8px 0;font-size:16px;}
+
+/* CTA */
+.cta{margin-top:16px;position:sticky;bottom:12px;z-index:3;}
+.btn{
+  display:block;
+  text-decoration:none;
+  text-align:center;
+  background:conic-gradient(from 180deg,var(--neon),#00c3ff,var(--neon));
+  color:#001;
+  padding:18px;
+  border-radius:18px;
+  font-size:22px;
+  font-weight:1000;
+  box-shadow:0 0 70px rgba(0,255,174,.95);
+  animation:beat 1s infinite, shimmer 3s linear infinite;
+  position:relative;
+  overflow:hidden;
+  cursor:pointer;
+}
+.btn::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:linear-gradient(120deg, rgba(255,255,255,.2), rgba(255,255,255,0), rgba(255,255,255,.2));
+  transform:translateX(-100%);
+  animation:shimmer 2s linear infinite;
+  border-radius:18px;
+}
+@keyframes beat{0%{transform:scale(1)}50%{transform:scale(1.1)}100%{transform:scale(1)}}
+@keyframes shimmer{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+
+/* Urgency */
+.timer{margin-top:12px;font-weight:900;color:var(--danger);text-shadow:0 0 14px rgba(255,59,59,.7);}
+.warn{display:none;margin-top:6px;color:var(--gold);font-weight:900;}
+
+/* Social proof */
+.ticker{margin:14px 0;overflow:hidden;border-radius:14px;background:#0b0b10;border:1px solid rgba(255,255,255,.12);}
+.ticker div{white-space:nowrap;padding:10px 14px;animation:marq 12s linear infinite;color:#c8ffe9;}
+@keyframes marq{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
+
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:22px;background:#0b0b10;border-radius:16px;padding:10px 14px;box-shadow:0 0 24px rgba(0,255,174,.6);display:none;z-index:5;animation:slidein .5s ease-out;}
+@keyframes slidein{0%{opacity:0;transform:translateX(-50%) translateY(40px)}100%{opacity:1;transform:translateX(-50%) translateY(0)}}
+
+/* Exit intent */
+#exit{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:10;backdrop-filter:blur(4px);}
+#exit .box{background:#0c0c12;border-radius:22px;max-width:360px;margin:18vh auto;padding:18px;box-shadow:0 0 60px rgba(255,215,0,.5);text-align:center;}
+#exit h2{margin:0 0 8px;color:var(--gold);}
+#exit .btn{width:100%;}
+
+/* Legal */
+.legal{margin-top:16px;font-size:12px;color:#8b8b9a;text-align:center;}
+</style>
+</head>
+<body>
+<canvas class="canvas" id="fx"></canvas>
+<div class="grain"></div>
+
+<div class="wrap">
+  <section class="hero">
+    <div class="h1">Lost in <b>Color Trading?</b></div>
+    <div class="sub">Recover losses now with <b>Rider’s VIP Guidance</b></div>
+  </section>
+
+  <ul class="panel">
+    <li>📈 High-accuracy trading signals by Rider</li>
+    <li>⚡ Real-time guidance from Rider</li>
+    <li>🔒 Safe & compliant strategies</li>
+    <li>💯 Free access – limited seats</li>
+  </ul>
+
+  <div class="ticker"><div>🔥 Rider just helped someone recover • 🔔 Delhi joined • 💎 Jaipur joined • ⚡ Pune joined •</div></div>
+
+  <div class="cta"><a id="join" class="btn" href="https://t.me/+f1HQ0ZRAfCJjNDll" target="_blank">🚀 JOIN VIP CHANNEL</a></div>
+
+  <div class="timer" id="timer">⏳ Closing in 30s</div>
+  <div class="warn" id="warn">⛔ Auto-redirect in <span id="sec">5</span>…</div>
+
+  <div class="legal">win  only.  profit guarantee.</div>
+</div>
+
+<div class="toast" id="toast">👤 Rider just helped someone recover</div>
+
+<div id="exit">
+  <div class="box">
+    <h2>WAIT ✋</h2>
+    <p>VIP access is almost closed. Join VIP Channel now!</p>
+    <a class="btn" href="https://t.me/+f1HQ0ZRAfCJjNDll" target="_blank">JOIN VIP CHANNEL</a>
+  </div>
+</div>
+
+<script>
+/* Particles */
+const c=document.getElementById('fx'),x=c.getContext('2d');
+let W,H;
+function rs(){W=c.width=innerWidth;H=c.height=innerHeight}
+rs();addEventListener('resize',rs);
+const P=[...Array(120)].map(()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2+0.6,v:Math.random()*0.6+0.2}));
+(function a(){x.clearRect(0,0,W,H);P.forEach(p=>{p.y-=p.v;if(p.y<0)p.y=H;p.x+=Math.sin(p.y*0.01);x.beginPath();x.fillStyle='rgba(255,215,0,.8)';x.arc(p.x,p.y,p.r,0,7);x.fill()});requestAnimationFrame(a)})();
+
+/* Timer */
+const TG='https://t.me/+f1HQ0ZRAfCJjNDll';
+let clicked=false;
+document.getElementById('join').onclick=()=>clicked=true;
+const end=Date.now()+30000;
+const tEl=document.getElementById('timer'),wEl=document.getElementById('warn'),sEl=document.getElementById('sec');
+setInterval(()=>{
+  const d=end-Date.now();
+  if(d<=0){tEl.textContent='⚠️ TIME UP';if(clicked) location.href=TG;return;}
+  const s=Math.ceil(d/1000);
+  tEl.textContent=`⏳ Closing in ${s}s`;
+  if(s<=5){wEl.style.display='block';sEl.textContent=s;tEl.style.color=s%2===0?'var(--danger)':'#fff';}
+},200);
+
+/* Toast + Exit */
+setInterval(()=>{const t=document.getElementById('toast');t.style.display='block';setTimeout(()=>t.style.display='none',2200);},6500);
+let exited=false;
+addEventListener('mouseleave',e=>{if(e.clientY<=0&&!exited){exited=true;document.getElementById('exit').style.display='block'}});
+</script>
+</body>
+</html>
